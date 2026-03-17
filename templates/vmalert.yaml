@@ -1,0 +1,11 @@
+{{- range $index, $item := .Values.vmAlerts }}
+---
+{{ include "nuc-victoria-metrics.renderResource" (dict
+  "root" $
+  "item" $item
+  "kind" "VMAlert"
+  "defaultApiVersion" $.Values.apiVersions.vmAlert
+  "resourceKey" (printf "vmAlerts[%d]" $index)
+  "namespaced" true
+) }}
+{{- end }}

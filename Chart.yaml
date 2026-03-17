@@ -1,0 +1,7 @@
+---
+apiVersion: v2
+name: nuc-victoria-metrics
+description: Helm chart for rendering VictoriaMetrics Operator custom resources
+type: application
+version: 0.1.0
+appVersion: "v1beta1"

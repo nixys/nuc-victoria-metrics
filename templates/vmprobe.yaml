@@ -1,0 +1,11 @@
+{{- range $index, $item := .Values.vmProbes }}
+---
+{{ include "nuc-victoria-metrics.renderResource" (dict
+  "root" $
+  "item" $item
+  "kind" "VMProbe"
+  "defaultApiVersion" $.Values.apiVersions.vmProbe
+  "resourceKey" (printf "vmProbes[%d]" $index)
+  "namespaced" true
+) }}
+{{- end }}

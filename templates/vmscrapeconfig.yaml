@@ -1,0 +1,11 @@
+{{- range $index, $item := .Values.vmScrapeConfigs }}
+---
+{{ include "nuc-victoria-metrics.renderResource" (dict
+  "root" $
+  "item" $item
+  "kind" "VMScrapeConfig"
+  "defaultApiVersion" $.Values.apiVersions.vmScrapeConfig
+  "resourceKey" (printf "vmScrapeConfigs[%d]" $index)
+  "namespaced" true
+) }}
+{{- end }}
