@@ -22,7 +22,8 @@ apiVersions:
 
 # VMAlert resources for evaluating rule results against VictoriaMetrics.
 vmAlerts:
-  - name: platform-alerts
+  platform-alerts:
+    name: platform-alerts
     namespace: observability
     labels:
       component: vmalert
@@ -34,7 +35,8 @@ vmAlerts:
       evaluationInterval: 30s
       notifier:
         url: http://alertmanager-main.monitoring.svc:9093
-  - name: tenant-alerts
+  tenant-alerts:
+    name: tenant-alerts
     namespace: tenant-observability
     labels:
       component: vmalert
@@ -49,7 +51,8 @@ vmAlerts:
 
 # VMProbe resources for blackbox-style probing through vmagent.
 vmProbes:
-  - name: blackbox-http
+  blackbox-http:
+    name: blackbox-http
     namespace: observability
     labels:
       component: vmprobe
@@ -73,7 +76,8 @@ vmProbes:
 
 # VMRule resources for alerting and recording rules.
 vmRules:
-  - name: platform-rules
+  platform-rules:
+    name: platform-rules
     namespace: observability
     labels:
       component: vmrule
@@ -96,7 +100,8 @@ vmRules:
 
 # VMScrapeConfig resources for vmagent scrape discovery snippets.
 vmScrapeConfigs:
-  - name: external-targets
+  external-targets:
+    name: external-targets
     namespace: observability
     labels:
       component: vmscrapeconfig
@@ -115,7 +120,8 @@ vmScrapeConfigs:
 
 # VMServiceScrape resources for scraping Services selected by labels.
 vmServiceScrapes:
-  - name: payments-service
+  payments-service:
+    name: payments-service
     namespace: observability
     labels:
       component: vmservicescrape
@@ -136,7 +142,8 @@ vmServiceScrapes:
 
 # VMStaticScrape resources for scraping fixed target lists.
 vmStaticScrapes:
-  - name: edge-static
+  edge-static:
+    name: edge-static
     namespace: observability
     labels:
       component: vmstaticscrape

@@ -43,7 +43,7 @@ All currently supported kinds are namespaced.
 
 ## Values Model
 
-Each top-level list in [values.yaml](values.yaml) maps to one resource kind:
+Each top-level map in [values.yaml](values.yaml) maps to one resource kind:
 
 - `vmAlerts`
 - `vmProbes`
@@ -52,7 +52,7 @@ Each top-level list in [values.yaml](values.yaml) maps to one resource kind:
 - `vmServiceScrapes`
 - `vmStaticScrapes`
 
-Every list item uses the same generic contract:
+Every map value uses the same generic contract:
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -63,6 +63,8 @@ Every list item uses the same generic contract:
 | `apiVersion` | no | Per-resource API version override. |
 | `spec` | no | Raw resource spec rendered as-is. |
 | `status` | no | Optional raw status block. Usually not managed through Helm in production. |
+
+The top-level map key is a stable entry identifier. `metadata.name` still comes from the `name` field inside each value object.
 
 Global controls:
 

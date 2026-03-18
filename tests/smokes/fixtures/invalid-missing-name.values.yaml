@@ -1,5 +1,6 @@
 vmAlerts:
-  - namespace: observability
+  broken:
+    namespace: observability
     spec:
       datasource:
         url: http://vmselect.monitoring.svc:8429

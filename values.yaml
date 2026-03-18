@@ -25,7 +25,8 @@ apiVersions:
   # -- Default apiVersion for VMStaticScrape resources.
   vmStaticScrape: operator.victoriametrics.com/v1beta1
 
-# Each list item supports:
+# Each map value supports:
+# - the top-level map key is a stable entry identifier
 # - name: required
 # - namespace: optional, defaults to the release namespace
 # - labels: optional
@@ -35,19 +36,19 @@ apiVersions:
 # - status: optional raw status block for fixtures and synthetic manifests
 
 # -- VMAlert resources to render.
-vmAlerts: []
+vmAlerts: {}
 
 # -- VMProbe resources to render.
-vmProbes: []
+vmProbes: {}
 
 # -- VMRule resources to render.
-vmRules: []
+vmRules: {}
 
 # -- VMScrapeConfig resources to render.
-vmScrapeConfigs: []
+vmScrapeConfigs: {}
 
 # -- VMServiceScrape resources to render.
-vmServiceScrapes: []
+vmServiceScrapes: {}
 
 # -- VMStaticScrape resources to render.
-vmStaticScrapes: []
+vmStaticScrapes: {}

@@ -1,11 +1,13 @@
-{{- range $index, $item := .Values.vmStaticScrapes }}
+{{- $items := .Values.vmStaticScrapes | default dict }}
+{{- range $entryKey := keys $items | sortAlpha }}
+{{- $item := index $items $entryKey }}
 ---
 {{ include "nuc-victoria-metrics.renderResource" (dict
   "root" $
   "item" $item
   "kind" "VMStaticScrape"
   "defaultApiVersion" $.Values.apiVersions.vmStaticScrape
-  "resourceKey" (printf "vmStaticScrapes[%d]" $index)
+  "resourceKey" (printf "vmStaticScrapes[%q]" $entryKey)
   "namespaced" true
 ) }}
 {{- end }}

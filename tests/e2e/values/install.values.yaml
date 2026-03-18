@@ -13,7 +13,8 @@ apiVersions:
   vmStaticScrape: operator.victoriametrics.com/v1beta1
 
 vmAlerts:
-  - name: e2e-vmalert
+  e2e-vmalert:
+    name: e2e-vmalert
     spec:
       datasource:
         url: http://vmselect.observability.svc:8429
@@ -22,7 +23,8 @@ vmAlerts:
         url: http://alertmanager.monitoring.svc:9093
 
 vmProbes:
-  - name: e2e-vmprobe
+  e2e-vmprobe:
+    name: e2e-vmprobe
     spec:
       jobName: e2e-blackbox
       interval: 30s
@@ -37,7 +39,8 @@ vmProbes:
             - https://example.com/healthz
 
 vmRules:
-  - name: e2e-vmrule
+  e2e-vmrule:
+    name: e2e-vmrule
     spec:
       groups:
         - name: e2e.rules
@@ -51,7 +54,8 @@ vmRules:
                 summary: Synthetic rule for e2e coverage
 
 vmScrapeConfigs:
-  - name: e2e-vmscrapeconfig
+  e2e-vmscrapeconfig:
+    name: e2e-vmscrapeconfig
     spec:
       path: /metrics
       scheme: http
@@ -61,7 +65,8 @@ vmScrapeConfigs:
             - e2e-static.example.internal:8428
 
 vmServiceScrapes:
-  - name: e2e-vmservicescrape
+  e2e-vmservicescrape:
+    name: e2e-vmservicescrape
     spec:
       selector:
         matchLabels:
@@ -76,7 +81,8 @@ vmServiceScrapes:
           scheme: http
 
 vmStaticScrapes:
-  - name: e2e-vmstaticscrape
+  e2e-vmstaticscrape:
+    name: e2e-vmstaticscrape
     spec:
       jobName: e2e-static
       targetEndpoints:

@@ -43,7 +43,7 @@ All currently supported kinds are namespaced.
 
 ## Values Model
 
-Each top-level list in [values.yaml](values.yaml) maps to one resource kind:
+Each top-level map in [values.yaml](values.yaml) maps to one resource kind:
 
 - `vmAlerts`
 - `vmProbes`
@@ -52,7 +52,7 @@ Each top-level list in [values.yaml](values.yaml) maps to one resource kind:
 - `vmServiceScrapes`
 - `vmStaticScrapes`
 
-Every list item uses the same generic contract:
+Every map value uses the same generic contract:
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -63,6 +63,8 @@ Every list item uses the same generic contract:
 | `apiVersion` | no | Per-resource API version override. |
 | `spec` | no | Raw resource spec rendered as-is. |
 | `status` | no | Optional raw status block. Usually not managed through Helm in production. |
+
+The top-level map key is a stable entry identifier. `metadata.name` still comes from the `name` field inside each value object.
 
 Global controls:
 
@@ -89,54 +91,54 @@ This section is generated from [values.docs.yaml](values.docs.yaml) by `helm-doc
 | commonAnnotations | object | `{}` | Extra annotations applied to every rendered resource. |
 | commonLabels | object | `{}` | Extra labels applied to every rendered resource. |
 | nameOverride | string | `""` | Override the default chart label name if needed. |
-| vmAlerts | list | [] | VMAlert resources to render. |
-| vmAlerts[0].annotations | object | {} | Resource-specific annotations merged with chart annotations. |
-| vmAlerts[0].apiVersion | string | .Values.apiVersions.vmAlert | Optional apiVersion override for this resource. |
-| vmAlerts[0].labels | object | {} | Resource-specific labels merged with chart labels. |
-| vmAlerts[0].name | string | required | Resource name. |
-| vmAlerts[0].namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
-| vmAlerts[0].spec | object | {} | Raw VMAlert spec rendered as-is. |
-| vmAlerts[0].status | object | not set | Optional raw resource status rendered as-is. |
-| vmProbes | list | [] | VMProbe resources to render. |
-| vmProbes[0].annotations | object | {} | Resource-specific annotations merged with chart annotations. |
-| vmProbes[0].apiVersion | string | .Values.apiVersions.vmProbe | Optional apiVersion override for this resource. |
-| vmProbes[0].labels | object | {} | Resource-specific labels merged with chart labels. |
-| vmProbes[0].name | string | required | Resource name. |
-| vmProbes[0].namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
-| vmProbes[0].spec | object | {} | Raw VMProbe spec rendered as-is. |
-| vmProbes[0].status | object | not set | Optional raw resource status rendered as-is. |
-| vmRules | list | [] | VMRule resources to render. |
-| vmRules[0].annotations | object | {} | Resource-specific annotations merged with chart annotations. |
-| vmRules[0].apiVersion | string | .Values.apiVersions.vmRule | Optional apiVersion override for this resource. |
-| vmRules[0].labels | object | {} | Resource-specific labels merged with chart labels. |
-| vmRules[0].name | string | required | Resource name. |
-| vmRules[0].namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
-| vmRules[0].spec | object | {} | Raw VMRule spec rendered as-is. |
-| vmRules[0].status | object | not set | Optional raw resource status rendered as-is. |
-| vmScrapeConfigs | list | [] | VMScrapeConfig resources to render. |
-| vmScrapeConfigs[0].annotations | object | {} | Resource-specific annotations merged with chart annotations. |
-| vmScrapeConfigs[0].apiVersion | string | .Values.apiVersions.vmScrapeConfig | Optional apiVersion override for this resource. |
-| vmScrapeConfigs[0].labels | object | {} | Resource-specific labels merged with chart labels. |
-| vmScrapeConfigs[0].name | string | required | Resource name. |
-| vmScrapeConfigs[0].namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
-| vmScrapeConfigs[0].spec | object | {} | Raw VMScrapeConfig spec rendered as-is. |
-| vmScrapeConfigs[0].status | object | not set | Optional raw resource status rendered as-is. |
-| vmServiceScrapes | list | [] | VMServiceScrape resources to render. |
-| vmServiceScrapes[0].annotations | object | {} | Resource-specific annotations merged with chart annotations. |
-| vmServiceScrapes[0].apiVersion | string | .Values.apiVersions.vmServiceScrape | Optional apiVersion override for this resource. |
-| vmServiceScrapes[0].labels | object | {} | Resource-specific labels merged with chart labels. |
-| vmServiceScrapes[0].name | string | required | Resource name. |
-| vmServiceScrapes[0].namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
-| vmServiceScrapes[0].spec | object | {} | Raw VMServiceScrape spec rendered as-is. |
-| vmServiceScrapes[0].status | object | not set | Optional raw resource status rendered as-is. |
-| vmStaticScrapes | list | [] | VMStaticScrape resources to render. |
-| vmStaticScrapes[0].annotations | object | {} | Resource-specific annotations merged with chart annotations. |
-| vmStaticScrapes[0].apiVersion | string | .Values.apiVersions.vmStaticScrape | Optional apiVersion override for this resource. |
-| vmStaticScrapes[0].labels | object | {} | Resource-specific labels merged with chart labels. |
-| vmStaticScrapes[0].name | string | required | Resource name. |
-| vmStaticScrapes[0].namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
-| vmStaticScrapes[0].spec | object | {} | Raw VMStaticScrape spec rendered as-is. |
-| vmStaticScrapes[0].status | object | not set | Optional raw resource status rendered as-is. |
+| vmAlerts | object | {} | VMAlert resources to render. |
+| vmAlerts.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
+| vmAlerts.example.apiVersion | string | .Values.apiVersions.vmAlert | Optional apiVersion override for this resource. |
+| vmAlerts.example.labels | object | {} | Resource-specific labels merged with chart labels. |
+| vmAlerts.example.name | string | required | Resource name. |
+| vmAlerts.example.namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
+| vmAlerts.example.spec | object | {} | Raw VMAlert spec rendered as-is. |
+| vmAlerts.example.status | object | not set | Optional raw resource status rendered as-is. |
+| vmProbes | object | {} | VMProbe resources to render. |
+| vmProbes.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
+| vmProbes.example.apiVersion | string | .Values.apiVersions.vmProbe | Optional apiVersion override for this resource. |
+| vmProbes.example.labels | object | {} | Resource-specific labels merged with chart labels. |
+| vmProbes.example.name | string | required | Resource name. |
+| vmProbes.example.namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
+| vmProbes.example.spec | object | {} | Raw VMProbe spec rendered as-is. |
+| vmProbes.example.status | object | not set | Optional raw resource status rendered as-is. |
+| vmRules | object | {} | VMRule resources to render. |
+| vmRules.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
+| vmRules.example.apiVersion | string | .Values.apiVersions.vmRule | Optional apiVersion override for this resource. |
+| vmRules.example.labels | object | {} | Resource-specific labels merged with chart labels. |
+| vmRules.example.name | string | required | Resource name. |
+| vmRules.example.namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
+| vmRules.example.spec | object | {} | Raw VMRule spec rendered as-is. |
+| vmRules.example.status | object | not set | Optional raw resource status rendered as-is. |
+| vmScrapeConfigs | object | {} | VMScrapeConfig resources to render. |
+| vmScrapeConfigs.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
+| vmScrapeConfigs.example.apiVersion | string | .Values.apiVersions.vmScrapeConfig | Optional apiVersion override for this resource. |
+| vmScrapeConfigs.example.labels | object | {} | Resource-specific labels merged with chart labels. |
+| vmScrapeConfigs.example.name | string | required | Resource name. |
+| vmScrapeConfigs.example.namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
+| vmScrapeConfigs.example.spec | object | {} | Raw VMScrapeConfig spec rendered as-is. |
+| vmScrapeConfigs.example.status | object | not set | Optional raw resource status rendered as-is. |
+| vmServiceScrapes | object | {} | VMServiceScrape resources to render. |
+| vmServiceScrapes.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
+| vmServiceScrapes.example.apiVersion | string | .Values.apiVersions.vmServiceScrape | Optional apiVersion override for this resource. |
+| vmServiceScrapes.example.labels | object | {} | Resource-specific labels merged with chart labels. |
+| vmServiceScrapes.example.name | string | required | Resource name. |
+| vmServiceScrapes.example.namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
+| vmServiceScrapes.example.spec | object | {} | Raw VMServiceScrape spec rendered as-is. |
+| vmServiceScrapes.example.status | object | not set | Optional raw resource status rendered as-is. |
+| vmStaticScrapes | object | {} | VMStaticScrape resources to render. |
+| vmStaticScrapes.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
+| vmStaticScrapes.example.apiVersion | string | .Values.apiVersions.vmStaticScrape | Optional apiVersion override for this resource. |
+| vmStaticScrapes.example.labels | object | {} | Resource-specific labels merged with chart labels. |
+| vmStaticScrapes.example.name | string | required | Resource name. |
+| vmStaticScrapes.example.namespace | string | .Release.Namespace | Namespace for the resource. Defaults to the release namespace. |
+| vmStaticScrapes.example.spec | object | {} | Raw VMStaticScrape spec rendered as-is. |
+| vmStaticScrapes.example.status | object | not set | Optional raw resource status rendered as-is. |
 
 ## Included Values Files
 

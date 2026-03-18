@@ -1,5 +1,5 @@
 # Documentation values source for helm-docs.
-# This file expands the generic list-item contract so README.md can include
+# This file expands the generic map-value contract so README.md can include
 # nested values. Runtime defaults remain in values.yaml.
 
 # -- Override the default chart label name if needed.
@@ -26,157 +26,157 @@ apiVersions:
   vmStaticScrape: operator.victoriametrics.com/v1beta1
 
 # -- VMAlert resources to render.
-# @default -- []
+# @default -- {}
 vmAlerts:
-  -
-    # vmAlerts[0].name -- Resource name.
+  example:
+    # vmAlerts.example.name -- Resource name.
     # @default -- required
     name: example-vmalert
-    # vmAlerts[0].namespace -- Namespace for the resource. Defaults to the release namespace.
+    # vmAlerts.example.namespace -- Namespace for the resource. Defaults to the release namespace.
     # @default -- .Release.Namespace
     namespace: observability
-    # vmAlerts[0].labels -- Resource-specific labels merged with chart labels.
+    # vmAlerts.example.labels -- Resource-specific labels merged with chart labels.
     # @default -- {}
     labels: {}
-    # vmAlerts[0].annotations -- Resource-specific annotations merged with chart annotations.
+    # vmAlerts.example.annotations -- Resource-specific annotations merged with chart annotations.
     # @default -- {}
     annotations: {}
-    # vmAlerts[0].apiVersion -- Optional apiVersion override for this resource.
+    # vmAlerts.example.apiVersion -- Optional apiVersion override for this resource.
     # @default -- .Values.apiVersions.vmAlert
     apiVersion: operator.victoriametrics.com/v1beta1
-    # vmAlerts[0].spec -- Raw VMAlert spec rendered as-is.
+    # vmAlerts.example.spec -- Raw VMAlert spec rendered as-is.
     # @default -- {}
     spec: {}
-    # vmAlerts[0].status -- Optional raw resource status rendered as-is.
+    # vmAlerts.example.status -- Optional raw resource status rendered as-is.
     # @default -- not set
     status: {}
 
 # -- VMProbe resources to render.
-# @default -- []
+# @default -- {}
 vmProbes:
-  -
-    # vmProbes[0].name -- Resource name.
+  example:
+    # vmProbes.example.name -- Resource name.
     # @default -- required
     name: example-vmprobe
-    # vmProbes[0].namespace -- Namespace for the resource. Defaults to the release namespace.
+    # vmProbes.example.namespace -- Namespace for the resource. Defaults to the release namespace.
     # @default -- .Release.Namespace
     namespace: observability
-    # vmProbes[0].labels -- Resource-specific labels merged with chart labels.
+    # vmProbes.example.labels -- Resource-specific labels merged with chart labels.
     # @default -- {}
     labels: {}
-    # vmProbes[0].annotations -- Resource-specific annotations merged with chart annotations.
+    # vmProbes.example.annotations -- Resource-specific annotations merged with chart annotations.
     # @default -- {}
     annotations: {}
-    # vmProbes[0].apiVersion -- Optional apiVersion override for this resource.
+    # vmProbes.example.apiVersion -- Optional apiVersion override for this resource.
     # @default -- .Values.apiVersions.vmProbe
     apiVersion: operator.victoriametrics.com/v1beta1
-    # vmProbes[0].spec -- Raw VMProbe spec rendered as-is.
+    # vmProbes.example.spec -- Raw VMProbe spec rendered as-is.
     # @default -- {}
     spec: {}
-    # vmProbes[0].status -- Optional raw resource status rendered as-is.
+    # vmProbes.example.status -- Optional raw resource status rendered as-is.
     # @default -- not set
     status: {}
 
 # -- VMRule resources to render.
-# @default -- []
+# @default -- {}
 vmRules:
-  -
-    # vmRules[0].name -- Resource name.
+  example:
+    # vmRules.example.name -- Resource name.
     # @default -- required
     name: example-vmrule
-    # vmRules[0].namespace -- Namespace for the resource. Defaults to the release namespace.
+    # vmRules.example.namespace -- Namespace for the resource. Defaults to the release namespace.
     # @default -- .Release.Namespace
     namespace: observability
-    # vmRules[0].labels -- Resource-specific labels merged with chart labels.
+    # vmRules.example.labels -- Resource-specific labels merged with chart labels.
     # @default -- {}
     labels: {}
-    # vmRules[0].annotations -- Resource-specific annotations merged with chart annotations.
+    # vmRules.example.annotations -- Resource-specific annotations merged with chart annotations.
     # @default -- {}
     annotations: {}
-    # vmRules[0].apiVersion -- Optional apiVersion override for this resource.
+    # vmRules.example.apiVersion -- Optional apiVersion override for this resource.
     # @default -- .Values.apiVersions.vmRule
     apiVersion: operator.victoriametrics.com/v1beta1
-    # vmRules[0].spec -- Raw VMRule spec rendered as-is.
+    # vmRules.example.spec -- Raw VMRule spec rendered as-is.
     # @default -- {}
     spec: {}
-    # vmRules[0].status -- Optional raw resource status rendered as-is.
+    # vmRules.example.status -- Optional raw resource status rendered as-is.
     # @default -- not set
     status: {}
 
 # -- VMScrapeConfig resources to render.
-# @default -- []
+# @default -- {}
 vmScrapeConfigs:
-  -
-    # vmScrapeConfigs[0].name -- Resource name.
+  example:
+    # vmScrapeConfigs.example.name -- Resource name.
     # @default -- required
     name: example-vmscrapeconfig
-    # vmScrapeConfigs[0].namespace -- Namespace for the resource. Defaults to the release namespace.
+    # vmScrapeConfigs.example.namespace -- Namespace for the resource. Defaults to the release namespace.
     # @default -- .Release.Namespace
     namespace: observability
-    # vmScrapeConfigs[0].labels -- Resource-specific labels merged with chart labels.
+    # vmScrapeConfigs.example.labels -- Resource-specific labels merged with chart labels.
     # @default -- {}
     labels: {}
-    # vmScrapeConfigs[0].annotations -- Resource-specific annotations merged with chart annotations.
+    # vmScrapeConfigs.example.annotations -- Resource-specific annotations merged with chart annotations.
     # @default -- {}
     annotations: {}
-    # vmScrapeConfigs[0].apiVersion -- Optional apiVersion override for this resource.
+    # vmScrapeConfigs.example.apiVersion -- Optional apiVersion override for this resource.
     # @default -- .Values.apiVersions.vmScrapeConfig
     apiVersion: operator.victoriametrics.com/v1beta1
-    # vmScrapeConfigs[0].spec -- Raw VMScrapeConfig spec rendered as-is.
+    # vmScrapeConfigs.example.spec -- Raw VMScrapeConfig spec rendered as-is.
     # @default -- {}
     spec: {}
-    # vmScrapeConfigs[0].status -- Optional raw resource status rendered as-is.
+    # vmScrapeConfigs.example.status -- Optional raw resource status rendered as-is.
     # @default -- not set
     status: {}
 
 # -- VMServiceScrape resources to render.
-# @default -- []
+# @default -- {}
 vmServiceScrapes:
-  -
-    # vmServiceScrapes[0].name -- Resource name.
+  example:
+    # vmServiceScrapes.example.name -- Resource name.
     # @default -- required
     name: example-vmservicescrape
-    # vmServiceScrapes[0].namespace -- Namespace for the resource. Defaults to the release namespace.
+    # vmServiceScrapes.example.namespace -- Namespace for the resource. Defaults to the release namespace.
     # @default -- .Release.Namespace
     namespace: observability
-    # vmServiceScrapes[0].labels -- Resource-specific labels merged with chart labels.
+    # vmServiceScrapes.example.labels -- Resource-specific labels merged with chart labels.
     # @default -- {}
     labels: {}
-    # vmServiceScrapes[0].annotations -- Resource-specific annotations merged with chart annotations.
+    # vmServiceScrapes.example.annotations -- Resource-specific annotations merged with chart annotations.
     # @default -- {}
     annotations: {}
-    # vmServiceScrapes[0].apiVersion -- Optional apiVersion override for this resource.
+    # vmServiceScrapes.example.apiVersion -- Optional apiVersion override for this resource.
     # @default -- .Values.apiVersions.vmServiceScrape
     apiVersion: operator.victoriametrics.com/v1beta1
-    # vmServiceScrapes[0].spec -- Raw VMServiceScrape spec rendered as-is.
+    # vmServiceScrapes.example.spec -- Raw VMServiceScrape spec rendered as-is.
     # @default -- {}
     spec: {}
-    # vmServiceScrapes[0].status -- Optional raw resource status rendered as-is.
+    # vmServiceScrapes.example.status -- Optional raw resource status rendered as-is.
     # @default -- not set
     status: {}
 
 # -- VMStaticScrape resources to render.
-# @default -- []
+# @default -- {}
 vmStaticScrapes:
-  -
-    # vmStaticScrapes[0].name -- Resource name.
+  example:
+    # vmStaticScrapes.example.name -- Resource name.
     # @default -- required
     name: example-vmstaticscrape
-    # vmStaticScrapes[0].namespace -- Namespace for the resource. Defaults to the release namespace.
+    # vmStaticScrapes.example.namespace -- Namespace for the resource. Defaults to the release namespace.
     # @default -- .Release.Namespace
     namespace: observability
-    # vmStaticScrapes[0].labels -- Resource-specific labels merged with chart labels.
+    # vmStaticScrapes.example.labels -- Resource-specific labels merged with chart labels.
     # @default -- {}
     labels: {}
-    # vmStaticScrapes[0].annotations -- Resource-specific annotations merged with chart annotations.
+    # vmStaticScrapes.example.annotations -- Resource-specific annotations merged with chart annotations.
     # @default -- {}
     annotations: {}
-    # vmStaticScrapes[0].apiVersion -- Optional apiVersion override for this resource.
+    # vmStaticScrapes.example.apiVersion -- Optional apiVersion override for this resource.
     # @default -- .Values.apiVersions.vmStaticScrape
     apiVersion: operator.victoriametrics.com/v1beta1
-    # vmStaticScrapes[0].spec -- Raw VMStaticScrape spec rendered as-is.
+    # vmStaticScrapes.example.spec -- Raw VMStaticScrape spec rendered as-is.
     # @default -- {}
     spec: {}
-    # vmStaticScrapes[0].status -- Optional raw resource status rendered as-is.
+    # vmStaticScrapes.example.status -- Optional raw resource status rendered as-is.
     # @default -- not set
     status: {}

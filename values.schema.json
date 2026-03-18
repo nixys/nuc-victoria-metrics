@@ -43,28 +43,28 @@
       }
     },
     "vmAlerts": {
-      "$ref": "#/definitions/resourceList",
-      "description": "List of VMAlert resources."
+      "$ref": "#/definitions/resourceMap",
+      "description": "Map of VMAlert resources."
     },
     "vmProbes": {
-      "$ref": "#/definitions/resourceList",
-      "description": "List of VMProbe resources."
+      "$ref": "#/definitions/resourceMap",
+      "description": "Map of VMProbe resources."
     },
     "vmRules": {
-      "$ref": "#/definitions/resourceList",
-      "description": "List of VMRule resources."
+      "$ref": "#/definitions/resourceMap",
+      "description": "Map of VMRule resources."
     },
     "vmScrapeConfigs": {
-      "$ref": "#/definitions/resourceList",
-      "description": "List of VMScrapeConfig resources."
+      "$ref": "#/definitions/resourceMap",
+      "description": "Map of VMScrapeConfig resources."
     },
     "vmServiceScrapes": {
-      "$ref": "#/definitions/resourceList",
-      "description": "List of VMServiceScrape resources."
+      "$ref": "#/definitions/resourceMap",
+      "description": "Map of VMServiceScrape resources."
     },
     "vmStaticScrapes": {
-      "$ref": "#/definitions/resourceList",
-      "description": "List of VMStaticScrape resources."
+      "$ref": "#/definitions/resourceMap",
+      "description": "Map of VMStaticScrape resources."
     }
   },
   "definitions": {
@@ -125,10 +125,14 @@
         }
       }
     },
-    "resourceList": {
-      "type": "array",
-      "default": [],
-      "items": {
+    "resourceMap": {
+      "type": "object",
+      "default": {},
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
         "$ref": "#/definitions/resourceItem"
       }
     }

@@ -13,7 +13,8 @@ apiVersions:
   vmRule: operator.victoriametrics.com/v1alpha1
 
 vmAlerts:
-  - name: merged-vmalert
+  merged-vmalert:
+    name: merged-vmalert
     apiVersion: example.net/v1alpha1
     labels:
       component: vmalert
@@ -26,7 +27,8 @@ vmAlerts:
       evaluationInterval: 30s
 
 vmRules:
-  - name: tenant-rules
+  tenant-rules:
+    name: tenant-rules
     namespace: tenant-observability
     labels:
       component: vmrule
