@@ -6,5 +6,5 @@ repos:
         name: Helm Docs
         entry: scripts/helm-docs.sh
         language: script
-        files: (README\.md\.gotmpl|(Chart|requirements|values)\.yaml)$
+        files: (README\.md\.gotmpl|(Chart|requirements|values)\.yaml|values\.docs\.yaml)$
         pass_filenames: false

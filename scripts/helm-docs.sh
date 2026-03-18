@@ -3,10 +3,15 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+VALUES_FILE="${HELM_DOCS_VALUES_FILE:-values.docs.yaml}"
 cd "$ROOT_DIR"
 
 if command -v helm-docs >/dev/null 2>&1; then
-  exec helm-docs --chart-search-root=. --template-files=docs/README.md.gotmpl "$@"
+  exec helm-docs \
+    --chart-search-root=. \
+    --template-files=docs/README.md.gotmpl \
+    --values-file="$VALUES_FILE" \
+    "$@"
 fi
 
 if command -v docker >/dev/null 2>&1; then
@@ -17,6 +22,7 @@ if command -v docker >/dev/null 2>&1; then
     jnorwood/helm-docs:v1.14.2 \
     --chart-search-root=. \
     --template-files=docs/README.md.gotmpl \
+    --values-file="$VALUES_FILE" \
     "$@"
 fi
 

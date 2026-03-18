@@ -22,7 +22,7 @@ The repository is designed around a small set of entry points:
 | `PyYAML` | smoke-test Python dependency | `make test-smoke`, `make test-smoke-fast` |
 | `kubeconform` | schema validation in smoke tests and CI parity checks | `example-kubeconform`, optional local validation |
 | `pre-commit` | local git hook manager for auto-regenerating `README.md` on commit | documentation workflow |
-| `helm-docs` | README values-table generator | `make docs`, pre-commit hook |
+| `helm-docs` | README values-table generator from `values.docs.yaml` | `make docs`, pre-commit hook |
 | `docker` | `kind` runtime and fallback runtime for `helm-docs` wrapper | `make test-e2e`, optional `make docs` |
 | `kubectl` | cluster verification in e2e tests | `make test-e2e` |
 | `kind` | disposable local Kubernetes cluster for e2e | `make test-e2e` |
@@ -134,7 +134,7 @@ For `helm-docs`, either install the binary directly:
 go install github.com/norwoodj/helm-docs/cmd/helm-docs@latest
 ```
 
-or rely on the repository wrapper `scripts/helm-docs.sh`, which will use Docker if `helm-docs` is not present in `PATH`.
+or rely on the repository wrapper `scripts/helm-docs.sh`, which will use Docker if `helm-docs` is not present in `PATH` and renders the values table from `values.docs.yaml`.
 
 For Docker, install Docker Engine or Docker Desktop using the official Docker instructions for your distribution before running `make test-e2e`.
 

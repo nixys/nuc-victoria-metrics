@@ -75,13 +75,14 @@ The value contract is validated by [values.schema.json](values.schema.json).
 
 ## Helm Values
 
-This section is generated from [values.yaml](values.yaml) by `helm-docs`. Edit [values.yaml](values.yaml) comments or [docs/README.md.gotmpl](docs/README.md.gotmpl), then run `pre-commit run helm-docs --all-files` or `make docs` if you need to refresh it outside a commit.
+This section is generated from [values.docs.yaml](values.docs.yaml) by `helm-docs`. Edit [values.docs.yaml](values.docs.yaml) comments when the public values contract changes, keep [values.yaml](values.yaml) runtime defaults minimal, and run `pre-commit run helm-docs --all-files` or `make docs` to refresh the README.
 
 {{ template "chart.valuesTable" . }}
 
 ## Included Values Files
 
 - [values.yaml](values.yaml): minimal defaults that render no resources.
+- [values.docs.yaml](values.docs.yaml): expanded `helm-docs` source that exposes nested value fields in the generated README.
 - [values.yaml.example](values.yaml.example): complete example covering every supported resource type.
 
 Use [values.yaml.example](values.yaml.example) as a starting point and remove the sections you do not need.
@@ -123,7 +124,8 @@ The `e2e` layer is intentionally kept out of GitLab CI and is expected to be run
 | Path | Purpose |
 |------|---------|
 | [Chart.yaml](Chart.yaml) | Chart metadata. |
-| [values.yaml](values.yaml) | Minimal default values and `helm-docs` source comments. |
+| [values.yaml](values.yaml) | Minimal runtime defaults that render no resources. |
+| [values.docs.yaml](values.docs.yaml) | Expanded `helm-docs` source for the generated values table. |
 | [docs/README.md.gotmpl](docs/README.md.gotmpl) | Template used by `helm-docs` to build `README.md`. |
 | [.pre-commit-config.yaml](.pre-commit-config.yaml) | Local hooks, including automatic `helm-docs` generation on commit. |
 | [values.yaml.example](values.yaml.example) | Full example configuration. |

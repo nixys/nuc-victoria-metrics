@@ -56,7 +56,9 @@ The chart `version` should follow [semver](https://semver.org/). Any breaking (b
 
 ### Generate README
 
-The chart README is generated from [docs/README.md.gotmpl](README.md.gotmpl) and [values.yaml](../values.yaml) with [`norwoodj/helm-docs`](https://github.com/norwoodj/helm-docs).
+The chart README is generated from [docs/README.md.gotmpl](README.md.gotmpl) and [values.docs.yaml](../values.docs.yaml) with [`norwoodj/helm-docs`](https://github.com/norwoodj/helm-docs).
+
+Keep [values.yaml](../values.yaml) as the runtime default contract and update [values.docs.yaml](../values.docs.yaml) comments when nested values documentation changes.
 
 Install the local git hook once:
 
@@ -77,7 +79,7 @@ Or use the local wrapper:
 make docs
 ```
 
-The hook uses `norwoodj/helm-docs` through `scripts/helm-docs.sh`: it prefers a local `helm-docs` binary and falls back to the official Docker image `jnorwood/helm-docs:v1.14.2`.
+The hook uses `norwoodj/helm-docs` through `scripts/helm-docs.sh`: it prefers a local `helm-docs` binary and falls back to the official Docker image `jnorwood/helm-docs:v1.14.2`. The wrapper points `helm-docs` at `values.docs.yaml` so the generated table includes nested resource fields without changing the chart defaults in `values.yaml`.
 
 ### Community Requirements
 

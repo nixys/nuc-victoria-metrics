@@ -12,6 +12,7 @@ Prefer a single root chart with this baseline structure:
 .
 ├── Chart.yaml
 ├── values.yaml
+├── values.docs.yaml
 ├── values.schema.json
 ├── values.yaml.example
 ├── templates/
@@ -40,6 +41,7 @@ Do not introduce parallel structures that solve the same problem twice. Avoid du
 
 - Keep one root `README.md` as the primary entry point.
 - Keep `README.md` generated from `docs/README.md.gotmpl` via `helm-docs` and `pre-commit`.
+- Keep `values.docs.yaml` as the `helm-docs` source when nested values need to be documented without changing runtime defaults.
 - Keep test-layer details in `docs/TESTS.MD`.
 - Keep repository-wide contribution and maintenance guidance in `docs/AGENTS.md`.
 - Use relative repository links in Markdown, not workstation-specific absolute paths.
@@ -47,7 +49,7 @@ Do not introduce parallel structures that solve the same problem twice. Avoid du
 - If a workflow is local-only, state that explicitly.
 - Document operational constraints, not just happy paths. If CI cannot run Docker, say so.
 - When changing versions, commands, or supported resources, update docs in the same change as code and CI.
-- When changing chart values, update the `# --` comments in `values.yaml` so the generated Helm values table stays useful.
+- When changing chart values, keep `values.yaml` runtime defaults and `values.yaml.example` examples aligned, and update the `# --` comments in `values.docs.yaml` so the generated Helm values table stays useful.
 
 ## Chart Design Expectations
 

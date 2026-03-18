@@ -9,6 +9,8 @@ commonAnnotations: {}
 # The defaults below are aligned with the VictoriaMetrics Operator CRDs
 # referenced by this repository.
 # Override them if your cluster serves another CRD version.
+# Nested `helm-docs` source data lives in values.docs.yaml so these defaults can
+# stay empty and render no resources.
 apiVersions:
   # -- Default apiVersion for VMAlert resources.
   vmAlert: operator.victoriametrics.com/v1beta1
