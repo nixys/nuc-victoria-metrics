@@ -1,0 +1,93 @@
+suite: rendering contract
+templates:
+  - templates/vmalert.yaml
+  - templates/vmrule.yaml
+release:
+  name: unit-test
+  namespace: unit-namespace
+
+tests:
+  - it: renders no VMAlert documents by default
+    template: templates/vmalert.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: renders no VMRule documents by default
+    template: templates/vmrule.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: applies helper defaults and overrides for namespaced resources
+    values:
+      - values/rendering_contract.values.yaml
+    template: templates/vmalert.yaml
+    documentSelector:
+      path: metadata.name
+      value: merged-vmalert
+    asserts:
+      - isKind:
+          of: VMAlert
+      - equal:
+          path: apiVersion
+          value: example.net/v1alpha1
+      - equal:
+          path: metadata.namespace
+          value: unit-namespace
+      - equal:
+          path: metadata.labels["app.kubernetes.io/name"]
+          value: victoria-platform
+      - equal:
+          path: metadata.labels.platform
+          value: victoria-metrics
+      - equal:
+          path: metadata.labels.component
+          value: vmalert
+      - equal:
+          path: metadata.labels.tier
+          value: critical
+      - equal:
+          path: metadata.annotations.team
+          value: observability
+      - equal:
+          path: metadata.annotations.note
+          value: primary
+      - equal:
+          path: spec.datasource.url
+          value: http://vmselect.monitoring.svc:8429
+
+  - it: renders explicit namespace with configured default apiVersion
+    values:
+      - values/rendering_contract.values.yaml
+    template: templates/vmrule.yaml
+    documentSelector:
+      path: metadata.name
+      value: tenant-rules
+    asserts:
+      - isKind:
+          of: VMRule
+      - equal:
+          path: apiVersion
+          value: operator.victoriametrics.com/v1alpha1
+      - equal:
+          path: metadata.namespace
+          value: tenant-observability
+      - equal:
+          path: metadata.labels["app.kubernetes.io/name"]
+          value: victoria-platform
+      - equal:
+          path: metadata.labels.component
+          value: vmrule
+      - equal:
+          path: metadata.labels.tier
+          value: common
+      - equal:
+          path: metadata.annotations.team
+          value: observability
+      - equal:
+          path: metadata.annotations.note
+          value: tenant
+      - equal:
+          path: spec.groups[0].name
+          value: tenant.rules

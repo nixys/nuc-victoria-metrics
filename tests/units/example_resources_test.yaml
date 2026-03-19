@@ -1,0 +1,190 @@
+suite: example resources
+templates:
+  - templates/vmalert.yaml
+  - templates/vmprobe.yaml
+  - templates/vmrule.yaml
+  - templates/vmscrapeconfig.yaml
+  - templates/vmservicescrape.yaml
+  - templates/vmstaticscrape.yaml
+release:
+  name: unit-test
+  namespace: unit-namespace
+
+tests:
+  - it: renders the expected document count per template
+    values:
+      - ../../values.yaml.example
+    asserts:
+      - hasDocuments:
+          count: 2
+        template: templates/vmalert.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/vmprobe.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/vmrule.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/vmscrapeconfig.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/vmservicescrape.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/vmstaticscrape.yaml
+
+  - it: renders the expected example manifests
+    values:
+      - ../../values.yaml.example
+    asserts:
+      - containsDocument:
+          kind: VMAlert
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: platform-alerts
+          namespace: observability
+          any: true
+        template: templates/vmalert.yaml
+      - containsDocument:
+          kind: VMAlert
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: tenant-alerts
+          namespace: tenant-observability
+          any: true
+        template: templates/vmalert.yaml
+      - containsDocument:
+          kind: VMProbe
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: blackbox-http
+          namespace: observability
+          any: true
+        template: templates/vmprobe.yaml
+      - containsDocument:
+          kind: VMRule
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: platform-rules
+          namespace: observability
+          any: true
+        template: templates/vmrule.yaml
+      - containsDocument:
+          kind: VMScrapeConfig
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: external-targets
+          namespace: observability
+          any: true
+        template: templates/vmscrapeconfig.yaml
+      - containsDocument:
+          kind: VMServiceScrape
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: payments-service
+          namespace: observability
+          any: true
+        template: templates/vmservicescrape.yaml
+      - containsDocument:
+          kind: VMStaticScrape
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: edge-static
+          namespace: observability
+          any: true
+        template: templates/vmstaticscrape.yaml
+
+  - it: renders the primary VMAlert example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmalert.yaml
+    documentSelector:
+      path: metadata.name
+      value: platform-alerts
+    asserts:
+      - isKind:
+          of: VMAlert
+      - equal:
+          path: spec.datasource.url
+          value: http://vmselect-victoria-metrics.observability.svc:8429
+
+  - it: renders the tenant VMAlert example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmalert.yaml
+    documentSelector:
+      path: metadata.name
+      value: tenant-alerts
+    asserts:
+      - isKind:
+          of: VMAlert
+      - equal:
+          path: metadata.namespace
+          value: tenant-observability
+      - equal:
+          path: spec.notifiers[0].url
+          value: http://alertmanager-tenant.monitoring.svc:9093
+
+  - it: renders the VMProbe example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmprobe.yaml
+    documentSelector:
+      path: metadata.name
+      value: blackbox-http
+    asserts:
+      - isKind:
+          of: VMProbe
+      - equal:
+          path: spec.vmProberSpec.url
+          value: http://blackbox-exporter.monitoring.svc:9115
+
+  - it: renders the VMRule example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmrule.yaml
+    documentSelector:
+      path: metadata.name
+      value: platform-rules
+    asserts:
+      - isKind:
+          of: VMRule
+      - equal:
+          path: spec.groups[0].rules[1].alert
+          value: InstanceDown
+
+  - it: renders the VMScrapeConfig example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmscrapeconfig.yaml
+    documentSelector:
+      path: metadata.name
+      value: external-targets
+    asserts:
+      - isKind:
+          of: VMScrapeConfig
+      - equal:
+          path: spec.staticConfigs[0].labels.role
+          value: external
+
+  - it: renders the VMServiceScrape example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmservicescrape.yaml
+    documentSelector:
+      path: metadata.name
+      value: payments-service
+    asserts:
+      - isKind:
+          of: VMServiceScrape
+      - equal:
+          path: spec.endpoints[0].port
+          value: http-metrics
+
+  - it: renders the VMStaticScrape example
+    values:
+      - ../../values.yaml.example
+    template: templates/vmstaticscrape.yaml
+    documentSelector:
+      path: metadata.name
+      value: edge-static
+    asserts:
+      - isKind:
+          of: VMStaticScrape
+      - equal:
+          path: spec.targetEndpoints[0].targets[1]
+          value: edge-02.example.net:8428
