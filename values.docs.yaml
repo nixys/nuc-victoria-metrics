@@ -2,6 +2,9 @@
 # This file expands the generic map-value contract so README.md can include
 # nested values. Runtime defaults remain in values.yaml.
 
+# -- Enable nuc-victoria-metrics chart rendering.
+enabled: true
+
 # -- Override the default chart label name if needed.
 nameOverride: ""
 
