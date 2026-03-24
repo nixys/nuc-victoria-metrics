@@ -1,0 +1,42 @@
+suite: null override contract
+templates:
+  - templates/vmalert.yaml
+  - templates/vmrule.yaml
+release:
+  name: unit-test
+  namespace: unit-namespace
+
+tests:
+  - it: suppresses a default resource when the override file sets it to null
+    values:
+      - ../../values.yaml.example
+      - values/null_override.values.yaml
+    asserts:
+      - hasDocuments:
+          count: 1
+        template: templates/vmalert.yaml
+      - containsDocument:
+          kind: VMAlert
+          apiVersion: operator.victoriametrics.com/v1beta1
+          name: tenant-alerts
+          namespace: tenant-observability
+          any: true
+        template: templates/vmalert.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/vmrule.yaml
+
+  - it: keeps unaffected resources after null override
+    values:
+      - ../../values.yaml.example
+      - values/null_override.values.yaml
+    template: templates/vmrule.yaml
+    documentSelector:
+      path: metadata.name
+      value: platform-rules
+    asserts:
+      - isKind:
+          of: VMRule
+      - equal:
+          path: spec.groups[0].rules[1].alert
+          value: InstanceDown

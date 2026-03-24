@@ -1,6 +1,7 @@
 {{- $items := .Values.vmScrapeConfigs | default dict }}
 {{- range $entryKey := keys $items | sortAlpha }}
 {{- $item := index $items $entryKey }}
+{{- if kindIs "map" $item }}
 ---
 {{ include "nuc-victoria-metrics.renderResource" (dict
   "root" $
@@ -10,4 +11,5 @@
   "resourceKey" (printf "vmScrapeConfigs[%q]" $entryKey)
   "namespaced" true
 ) }}
+{{- end }}
 {{- end }}

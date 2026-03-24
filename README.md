@@ -66,8 +66,12 @@ Every map value uses the same generic contract:
 
 The top-level map key is a stable entry identifier. `metadata.name` still comes from the `name` field inside each value object.
 
+In a higher-precedence values file, set a map entry to `null` to suppress a default resource from a lower-precedence values file.
+
 Global controls:
 
+- `enabled`
+- `global` (accepted for umbrella-chart compatibility and ignored by this chart)
 - `nameOverride`
 - `commonLabels`
 - `commonAnnotations`
@@ -90,6 +94,8 @@ This section is generated from [values.docs.yaml](values.docs.yaml) by `helm-doc
 | apiVersions.vmStaticScrape | string | `"operator.victoriametrics.com/v1beta1"` | Default apiVersion for VMStaticScrape resources. |
 | commonAnnotations | object | `{}` | Extra annotations applied to every rendered resource. |
 | commonLabels | object | `{}` | Extra labels applied to every rendered resource. |
+| enabled | bool | `true` | Enable nuc-victoria-metrics chart rendering. |
+| global | object | `{}` | Compatibility values inherited from umbrella charts. Accepted but ignored by this chart. |
 | nameOverride | string | `""` | Override the default chart label name if needed. |
 | vmAlerts | object | {} | VMAlert resources to render. |
 | vmAlerts.example.annotations | object | {} | Resource-specific annotations merged with chart annotations. |
