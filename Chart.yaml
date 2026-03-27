@@ -3,7 +3,7 @@ apiVersion: v2
 name: nuc-victoria-metrics
 description: Helm chart for rendering VictoriaMetrics Operator custom resources
 type: application
-version: 1.0.0-rc9
+version: 1.0.0-rc10
 appVersion: "v1beta1"
 icon: https://registry.nixys.ru/logo.png
 home: https://github.com/nixys/nuc-istio
@@ -30,7 +30,7 @@ annotations:
     - name: Home
       url: https://nixys.io
     - name: Source
-      url: https://github.com/nixys/nuc-istio
+      url: https://github.com/nixys/nuc-victoria-metrics
     - name: Core Helm Chart
       url: https://github.com/nixys/nxs-universal-chart
   artifacthub.io/changes: |
@@ -38,7 +38,7 @@ annotations:
     - Add docs and links
   artifacthub.io/recommendations: |
     - url: https://nixys.io
-    - url: https://github.com/nixys/nuc-istio
+    - url: https://github.com/nixys/nuc-victoria-metrics
     - url: https://github.com/nixys/nxs-universal-chart
   artifacthub.io/signKey: |
     fingerprint: 332FCD67C8B83C68B5AE67884856BB650E18E5427465417E1BC62ED1C417F3BE
