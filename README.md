@@ -1,5 +1,7 @@
 # NUC Victoria Metrics
 
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/nuc-victoria-metrics)](https://artifacthub.io/packages/search?repo=nuc-victoria-metrics)
+
 Helm chart for rendering VictoriaMetrics Operator custom resources from declarative values.
 
 The chart does not install the VictoriaMetrics Operator or its CRDs. It only renders custom resources that the target cluster already serves.
