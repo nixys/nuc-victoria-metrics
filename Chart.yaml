@@ -3,19 +3,15 @@ apiVersion: v2
 name: nuc-victoria-metrics
 description: Helm chart for rendering VictoriaMetrics Operator custom resources
 type: application
-version: 1.0.0-rc7
+version: 1.0.0-rc8
 appVersion: "v1beta1"
 icon: https://registry.nixys.ru/logo.png
 home: https://github.com/nixys/nuc-istio
 keywords:
-  - istio
-  - service-mesh
-  - networking
-  - gateway
-  - virtualservice
-  - destinationrule
-  - authorizationpolicy
-  - traffic-management
+  - monitoring
+  - vmscrape
+  - vmrules
+  - observability 
   - security
   - helm
   - universal-chart
