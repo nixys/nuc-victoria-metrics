@@ -6,6 +6,10 @@ from typing import Callable
 
 from tests.smokes.steps import chart, helm, kubeconform, render, system
 
+SCENARIO_ALIASES = {
+    "schema-invalid-missing-name": "schema-invalid-list-contract",
+}
+
 
 @dataclass
 class SmokeContext:
@@ -29,8 +33,14 @@ class SmokeContext:
         return self.repo_root / "tests" / "smokes" / "fixtures" / "rendering-contract.values.yaml"
 
     @property
-    def invalid_missing_name_values(self) -> Path:
-        return self.repo_root / "tests" / "smokes" / "fixtures" / "invalid-missing-name.values.yaml"
+    def invalid_list_contract_values(self) -> Path:
+        return (
+            self.repo_root
+            / "tests"
+            / "smokes"
+            / "fixtures"
+            / "invalid-list-contract.values.yaml"
+        )
 
     @property
     def null_override_values(self) -> Path:
@@ -51,22 +61,22 @@ def check_default_empty(context: SmokeContext) -> None:
     render.assert_doc_count(documents, 0)
 
 
-def check_schema_invalid_missing_name(context: SmokeContext) -> None:
+def check_schema_invalid_list_contract(context: SmokeContext) -> None:
     result = helm.lint(
         context.chart_dir,
-        values_file=context.invalid_missing_name_values,
+        values_file=context.invalid_list_contract_values,
         workdir=context.workdir,
         check=False,
     )
     if result.returncode == 0:
         raise system.TestFailure(
-            "helm lint unexpectedly succeeded for invalid values without resource name"
+            "helm lint unexpectedly succeeded for legacy list-based values"
         )
 
     combined_output = f"{result.stdout}\n{result.stderr}"
-    if "name" not in combined_output:
+    if "array" not in combined_output or "object" not in combined_output:
         raise system.TestFailure(
-            "helm lint failed for invalid values, but the error does not mention the missing name field"
+            "helm lint failed for legacy list-based values, but the error does not mention the object-vs-array contract mismatch"
         )
 
 
@@ -244,7 +254,7 @@ def check_example_kubeconform(context: SmokeContext) -> None:
 
 SCENARIOS: list[tuple[str, Callable[[SmokeContext], None]]] = [
     ("default-empty", check_default_empty),
-    ("schema-invalid-missing-name", check_schema_invalid_missing_name),
+    ("schema-invalid-list-contract", check_schema_invalid_list_contract),
     ("rendering-contract", check_rendering_contract),
     ("null-override", check_null_override),
     ("example-render", check_example_render),
@@ -258,7 +268,12 @@ def run_smoke_suite(args) -> int:
     if "all" in requested:
         selected = [name for name, _ in SCENARIOS]
     else:
-        selected = requested
+        selected = [SCENARIO_ALIASES.get(name, name) for name in requested]
+
+    deduped_selected: list[str] = []
+    for name in selected:
+        if name not in deduped_selected:
+            deduped_selected.append(name)
 
     repo_root = Path(args.chart_dir).resolve()
     workdir, chart_dir = chart.stage_chart(repo_root, args.workdir)
@@ -278,7 +293,7 @@ def run_smoke_suite(args) -> int:
 
     failures: list[tuple[str, str]] = []
     try:
-        for name in selected:
+        for name in deduped_selected:
             system.log(f"=== scenario: {name} ===")
             try:
                 scenario_map[name](context)

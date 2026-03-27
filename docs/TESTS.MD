@@ -159,7 +159,8 @@ tests/smokes/
 ├── helpers/
 │   └── argparser.py
 ├── fixtures/
-│   ├── invalid-missing-name.values.yaml
+│   ├── invalid-list-contract.values.yaml
+│   ├── null-override.values.yaml
 │   └── rendering-contract.values.yaml
 ├── run/
 │   └── smoke.py
@@ -181,8 +182,8 @@ The smoke suite currently covers:
 1. `default-empty`
    Verifies that the chart renders no manifests with default values.
 
-2. `schema-invalid-missing-name`
-   Verifies that `values.schema.json` is active and rejects a resource item without `name`.
+2. `schema-invalid-list-contract`
+   Verifies that `values.schema.json` is active and rejects the legacy list-based values contract now that top-level resource collections are maps.
 
 3. `rendering-contract`
    Verifies chart-owned behavior rather than CRD payload content:
@@ -192,10 +193,13 @@ The smoke suite currently covers:
    - explicit namespace preservation
    - global and per-resource `apiVersion` override behavior
 
-4. `example-render`
+4. `null-override`
+   Renders `values.yaml.example` with `tests/smokes/fixtures/null-override.values.yaml` layered on top and verifies that `null` removes one resource from the rendered output.
+
+5. `example-render`
    Renders `values.yaml.example` and verifies that all supported resource kinds are produced from the example configuration.
 
-5. `example-kubeconform`
+6. `example-kubeconform`
    Renders `values.yaml.example` and validates the result with `kubeconform` using vendored JSON schemas under `tests/schemas/`.
 
 ## Prerequisites

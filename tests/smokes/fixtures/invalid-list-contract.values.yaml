@@ -1,5 +1,5 @@
 vmAlerts:
-  broken:
+  - name: legacy-list-entry
     namespace: observability
     spec:
       datasource:
