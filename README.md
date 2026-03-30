@@ -11,18 +11,15 @@ The chart does not install the VictoriaMetrics Operator or its CRDs. It only ren
 Add the Nixys chart repository:
 
 ```bash
-helm repo add nixys https://registry.nixys.io/chartrepo/public
-# or
-helm repo add nixys https://registry.nixys.ru/chartrepo/public
+helm repo add nixys https://registry.nixys.io/nuc
 ```
 
 Install the chart:
 
 ```bash
-helm install nuc-victoria-metrics . \
-  --namespace observability \
-  --create-namespace \
-  -f values.yaml.example
+helm install nuc-victoria-metrics nixys/nuc-victoria-metrics \
+  --namespace victoria-metrics \
+  --create-namespace
 ```
 
 Install the local README generator hook:

@@ -3,7 +3,7 @@ apiVersion: v2
 name: nuc-victoria-metrics
 description: Helm chart for rendering VictoriaMetrics Operator custom resources
 type: application
-version: 1.0.0-rc11
+version: 1.0.0
 appVersion: "v1beta1"
 icon: https://registry.nixys.ru/logo.png
 home: https://github.com/nixys/nuc-victoria-metrics
@@ -24,7 +24,7 @@ maintainers:
     email: v.vorobyov@nixys.ru
 annotations:
   artifacthub.io/category: integration-delivery
-  artifacthub.io/prerelease: "true"
+  artifacthub.io/prerelease: "false"
   artifacthub.io/license: Apache License 2.0
   artifacthub.io/links:  |
     - name: Home
